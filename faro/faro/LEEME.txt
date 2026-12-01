@@ -1,0 +1,23 @@
+CASO JUGABLE · EL CRIMEN DEL FARO (Crimiclave)
+
+CONTENIDO
+  index.html        la página completa (datos y lógica dentro)
+  img/ico/          iconos del plano (ya incluidos)
+  img/sil.svg       silueta que se muestra mientras no haya retrato
+  img/fotos/        AQUÍ van los 7 retratos: B.jpg C.jpg D.jpg E.jpg F.jpg G.jpg victima.jpg (JPG, unos 720 px)
+  CNAME             caso.legadoeditorial.es
+
+PUBLICAR (GitHub Pages)
+  1. Crea un repositorio público (p. ej. "caso-faro") y sube TODO el contenido de esta carpeta a la raíz.
+  2. Settings > Pages > Deploy from a branch > main / (root). El campo "Custom domain" debe poner caso.legadoeditorial.es y marcar "Enforce HTTPS".
+  3. En Webempresa (DNS de legadoeditorial.es) crea un registro CNAME:  caso  ->  TU-USUARIO.github.io
+  4. Espera unos minutos y abre https://caso.legadoeditorial.es
+
+ENLACES PARA REDES (para saber de dónde viene cada email; se guarda en el campo "origen")
+  https://caso.legadoeditorial.es/?utm_source=ig
+  https://caso.legadoeditorial.es/?utm_source=tiktok
+  https://caso.legadoeditorial.es/?utm_source=fb
+
+MAILERLITE (ya creado)
+  Grupo: "Caso del faro (redes)"   Formulario: "Caso del faro - acceso al juego"
+  Antes de publicar, abre el formulario en MailerLite y pulsa Publicar/Activar si te lo pide, y haz UNA suscripción de prueba.

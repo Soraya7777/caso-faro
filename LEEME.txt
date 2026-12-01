@@ -4,7 +4,7 @@ CONTENIDO
   index.html        la página completa (datos y lógica dentro)
   img/ico/          iconos del plano (ya incluidos)
   img/sil.svg       silueta que se muestra mientras no haya retrato
-  img/fotos/        AQUÍ van los 7 retratos: B.png C.png D.png E.png F.png G.png victima.png
+  img/fotos/        AQUÍ van los 7 retratos: B.jpg C.jpg D.jpg E.jpg F.jpg G.jpg victima.jpg (JPG, unos 720 px)
   CNAME             caso.legadoeditorial.es
 
 PUBLICAR (GitHub Pages)

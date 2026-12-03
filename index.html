@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#120304"><link rel="icon" href="img/favicon.png"><title>El crimen del faro · Crimiclave</title>
+<meta name="description" content="Un caso de Crimiclave para jugar en el móvil: sopa de letras, mensaje cifrado, plano de declaraciones y orden de los hechos. Seis sospechosos, un culpable.">
+<meta property="og:title" content="El crimen del faro · Crimiclave">
+<meta property="og:description" content="Cuatro pruebas encadenadas. Seis sospechosos. Un culpable. ¿Lo resuelves?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120304;--paper:#f4e3bd;--paper2:#fbf3dc;--ink:#1b0b08;--mid:#6b4a36;--line:#2a2a2a;--hi:#e2c88f;--crim:#8f0f08;--crim2:#5d0f07;--blood:#d4201a;--gold:#f0c05d;--gold2:#cb9043;--ok:#1d5c2e;--bad:#a11510}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;color:var(--paper);background:var(--bg) radial-gradient(ellipse at 50% 0,#3d0b07 0,#120304 60%) no-repeat;min-height:100vh;font:16px/1.5 "Courier Prime",Courier,monospace}
+.wrap{max-width:640px;margin:0 auto;padding:12px 12px 50px}
+.banner{display:block;width:100%;height:auto;margin:0 auto 10px}
+.paper{background:var(--paper) linear-gradient(180deg,#f7e9c6,#efdcae);color:var(--ink);border:3px solid var(--gold2);box-shadow:0 0 0 3px var(--crim2),0 14px 40px rgba(0,0,0,.65);padding:18px 16px 26px;border-radius:3px}
+h1,h2,h3,.type{font-family:"Special Elite","Courier Prime",monospace;font-weight:400}
+h1{font-size:44px;line-height:1;margin:.2em 0 .1em;letter-spacing:.02em;text-align:center}
+h2{font-size:24px;margin:.2em 0;border-bottom:3px solid var(--crim);padding-bottom:6px;color:var(--crim2)}
+h3{font-size:17px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--crim)}
+p{margin:.5em 0}
+.small{font-size:13px;color:var(--mid)}
+.bar{display:flex;gap:4px;margin:6px 0 12px}
+.bar button{flex:1;min-width:0;border:2px solid var(--gold2);background:rgba(0,0,0,.35);padding:7px 1px;font:700 10.5px "Courier Prime";cursor:pointer;color:var(--gold)}
+.bar button.on{background:var(--gold);color:#2a0b07;border-color:var(--gold)}
+.bar button.done:not(.on){background:var(--crim2);color:var(--paper)}
+.bar button:disabled{opacity:.35;cursor:default}
+.stamp{display:inline-block;border:3px solid var(--blood);color:var(--blood);padding:2px 10px;font:700 14px "Courier Prime";letter-spacing:.12em;transform:rotate(-4deg);margin:4px 0}
+.btn{display:inline-block;border:3px solid var(--gold2);background:linear-gradient(180deg,#b01510,var(--crim));color:var(--gold);padding:12px 18px;font:700 16px "Courier Prime";cursor:pointer;text-decoration:none;text-align:center;border-radius:6px}
+.btn.ghost{background:transparent;color:var(--crim);border-color:var(--crim)}
+.btn:disabled{opacity:.4}
+.btn.full{display:block;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input[type=email],input[type=text],select{width:100%;font:16px "Courier Prime";padding:12px;border:3px solid var(--crim2);background:#fffaf0;color:var(--ink);border-radius:0}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mid);margin:10px 0}
+label.chk input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--crim)}
+.msg{margin:10px 0;padding:10px 12px;border:2px solid var(--ink);background:#fffaf0}
+.msg.ok{border-color:var(--ok);color:var(--ok)}.msg.bad{border-color:var(--bad);color:var(--bad)}
+.cover{border:4px solid var(--gold2);padding:22px 14px 18px;text-align:center;background:radial-gradient(ellipse at 50% 0,#7a0d07 0,#2a0805 75%);color:var(--paper);outline:3px solid var(--crim2);outline-offset:-10px}
+.cover h1{color:#fff4dc;text-shadow:0 2px 0 #a8100b,0 0 22px rgba(212,32,26,.7)}
+.cover .k{font:700 12px "Courier Prime";letter-spacing:.16em;color:var(--gold)}
+.cover .stamp{color:var(--gold);border-color:var(--gold)}
+.cover .small{color:#e8c9a0}
+.sus{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sus .c{border:2px solid var(--crim2);background:var(--paper2);position:relative}
+.sus img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-bottom:2px solid var(--crim2);filter:grayscale(1) sepia(.25)}
+.sus .t{padding:6px 8px 8px;font-size:12.5px;line-height:1.3}
+.sus .t b{font-size:14px;display:block}
+.sus .i{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;background:var(--crim);color:var(--gold);display:grid;place-items:center;font:700 14px "Courier Prime"}
+.victim{display:flex;gap:12px;align-items:center;border:2px dashed var(--crim);padding:8px;margin:12px 0;background:rgba(255,250,240,.5)}
+.victim img{width:84px;height:84px;object-fit:cover;filter:grayscale(1) sepia(.25);border:2px solid var(--crim2);flex:none}
+.soup{display:grid;grid-template-columns:repeat(14,1fr);user-select:none;-webkit-user-select:none;touch-action:none;border:3px solid var(--crim2);background:var(--paper2);margin:8px 0}
+.soup div{aspect-ratio:1;display:grid;place-items:center;font:700 clamp(11px,3.6vw,19px) "Courier Prime";border:1px solid #d9c79a}
+.soup div.s{background:var(--gold)}.soup div.f{background:var(--hi)}.soup div.h{background:var(--crim);color:var(--gold)}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:8px 0;font-weight:700}
+.words span.f{text-decoration:line-through;color:var(--mid)}
+.words span::before{content:"▢ "}.words span.f::before{content:"▣ "}
+.ciph{display:flex;flex-wrap:wrap;gap:10px 14px;margin:10px 0}
+.ciph .w{display:flex}.ciph .l{width:21px;text-align:center}
+.ciph .l i{display:block;font-style:normal;font-weight:700;font-size:18px;border-bottom:2px solid var(--ink);line-height:1.3}
+.ciph .l b{display:block;font-weight:700;font-size:18px;height:26px;color:var(--crim)}
+.alpha{display:grid;grid-template-columns:repeat(27,1fr);font:700 11px "Courier Prime";text-align:center;border:2px solid var(--crim2);margin:6px 0;background:var(--paper2)}
+.alpha span{padding:3px 0;border-right:1px solid #cdb787}.alpha span:last-child{border:0}.alpha .r2{background:var(--hi)}
+.shift{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0;font:700 18px "Courier Prime"}
+.shift button{width:52px;height:52px;border:3px solid var(--crim2);background:#fffaf0;font:700 22px "Courier Prime";cursor:pointer;color:var(--crim)}
+.tabs{display:flex;margin-top:12px}.tabs button{flex:1;padding:10px 4px;font:700 14px "Courier Prime";border:2px solid var(--crim2);background:transparent;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--crim);color:var(--gold)}
+ol.cl{margin:0;padding:10px 12px 10px 34px;border:2px solid var(--crim2);border-top:0;background:var(--paper2);font-size:14.5px}
+ol.cl li{margin:4px 0}
+svg.plan{width:100%;height:auto;display:block;touch-action:manipulation;margin:6px 0;background:#fffaf0}
+.pal{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.pal button{display:flex;align-items:center;gap:6px;border:2px solid var(--crim2);background:#fffaf0;padding:5px 9px 5px 5px;font:700 13px "Courier Prime";cursor:pointer;color:var(--ink)}
+.pal button i{width:26px;height:26px;border-radius:50%;background:var(--crim);color:var(--gold);display:grid;place-items:center;font-style:normal}
+.pal button.sel{background:var(--crim);color:var(--gold)}.pal button.sel i{background:var(--gold);color:var(--crim)}
+.pal button.placed{opacity:.55}
+.card{display:flex;gap:10px;align-items:stretch;border:2px solid var(--crim2);background:var(--paper2);margin:6px 0}
+.card .n{width:34px;background:var(--crim);color:var(--gold);display:grid;place-items:center;font:700 18px "Courier Prime";flex:none}
+.card .b{flex:1;padding:7px 4px;font-size:14px;line-height:1.3}.card .b small{display:block;color:var(--mid);margin-top:3px}
+.card .mv{display:flex;flex-direction:column;flex:none}
+.card .mv button{flex:1;width:42px;border:0;border-left:2px solid var(--crim2);background:transparent;font-size:16px;cursor:pointer;color:var(--crim)}
+.card .mv button+button{border-top:2px solid var(--crim2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:2px solid var(--crim2);background:#fffaf0;padding:8px 10px;font:700 14px "Courier Prime";cursor:pointer;color:var(--ink)}
+.chips button.sel{background:var(--crim);color:var(--gold)}
+.acc{border:4px solid var(--crim2);padding:14px;background:var(--paper2)}
+.acc label{display:block;font:700 12px "Courier Prime";letter-spacing:.08em;margin:10px 0 4px;color:var(--crim)}
+.final{text-align:center}.final img.em{width:120px;height:120px;margin:0 auto}.final .big{font:700 30px "Special Elite";border:5px solid var(--blood);color:var(--blood);display:inline-block;padding:4px 16px;transform:rotate(-5deg);margin:14px 0}
+.book{display:block;border:3px solid var(--crim2);padding:12px;margin:10px 0;text-decoration:none;color:var(--ink);background:var(--paper2)}
+.book b{font-family:"Special Elite";font-size:18px;font-weight:400;color:var(--crim)}
+.foot{text-align:center;color:#b99a76;font-size:12px;margin:16px 0 0}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script type="application/json" id="data">{"title": "El crimen del faro", "exp": "1950-0214", "org": "COMISARÍA DE LA CORUÑA · BRIGADA CRIMINAL", "where": "Faro de Cabo Roche, Costa da Morte, diciembre de 1950", "insp": "INFORME DEL INSPECTOR LAGO", "rep": "Aurelio Santalla, torrero principal del faro de Cabo Roche, apareció sin vida en la sala de la linterna durante un temporal. La luz se había apagado y no se pudo cruzar el acantilado hasta el amanecer. Sobre la mesa de cartas, su reloj, parado, y el libro de guardias con una hora tachada.", "note": "Entre las páginas del libro de guardias de Aurelio Santalla apareció una hoja con una sola anotación: «En la sopa del faro sobra una palabra. Esa es la clave de mi mensaje.» Pegado a la hoja, un papel cifrado.", "sopaHint": "Pista: marca fija que avisa a los barcos del límite de un peligro; casi siempre luminosa.", "victim": "Aurelio Santalla, torrero principal del faro.", "story": "El torrero principal aparece muerto en la sala de la linterna la noche de un temporal, y las únicas personas en el faro son las seis que no pueden salir de él.", "suspects": [{"name": "Bernardo", "full": "Bernardo Lires", "role": "Ayudante de torrero", "init": "B", "motive": "Aurelio iba a pedir su traslado y dejarlo sin destino", "look": "Hombre de 38 años, pelo rizado, jersey de lana gruesa, manos curtidas por la sal"}, {"name": "Carmen", "full": "Carmen Varela", "role": "Cocinera del faro", "init": "C", "motive": "Él la acusaba de vender víveres a los pescadores", "look": "Mujer de 50 años, delantal oscuro, pañuelo anudado, gesto severo"}, {"name": "Dámaso", "full": "Dámaso Pazos", "role": "Telegrafista", "init": "D", "motive": "La víctima descubrió que pasaba mensajes a contrabandistas", "look": "Hombre de 45 años, gafas redondas, chaleco, auriculares colgados del cuello"}, {"name": "Elvira", "full": "Elvira Louzao", "role": "Inspectora de Obras Públicas", "init": "E", "motive": "Su informe cerraría el faro y él se oponía", "look": "Mujer de 40 años, abrigo de lana, maletín de cuero, pelo recogido"}, {"name": "Fermín", "full": "Fermín Caamaño", "role": "Patrón del barco de suministros", "init": "F", "motive": "Le debía dinero a la víctima", "look": "Hombre de 55 años, gorra de marinero, barba cana, pipa"}, {"name": "Gala", "full": "Gala Neira", "role": "Sobrina del torrero", "init": "G", "motive": "Heredaba el faro si su tío moría", "look": "Mujer de 28 años, trenza, rebeca verde, mirada nerviosa"}], "soup": ["STCAEPBÑVCNUEA", "IIECEOAOTÑÑSJI", "AIEASOLZNAVBEN", "TBANAOITOUOUAA", "ORNTELZIINIUEE", "IURIULADAFFMRO", "EMELYOADORAEDN", "AATAMCOCARLTMU", "YRNDBSOGEDEAFÑ", "OCIOOEIAIONXAD", "BRLZEOLSBOTAOO", "SBBASGNSEEEARE", "SADOLLAROPMETB", "ATLILFCETECRIC"], "words": ["LINTERNA", "LENTE", "ESCOLLO", "MAREA", "BRUMA", "ACANTILADO", "BOYA", "FOCO", "NAUFRAGIO", "TEMPORAL"], "hidden": "BALIZA", "placed": {"ACANTILADO": [[0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3], [7, 3], [8, 3], [9, 3]], "NAUFRAGIO": [[2, 13], [3, 12], [4, 11], [5, 10], [6, 9], [7, 8], [8, 7], [9, 6], [10, 5]], "LINTERNA": [[10, 2], [9, 2], [8, 2], [7, 2], [6, 2], [5, 2], [4, 2], [3, 2]], "TEMPORAL": [[12, 12], [12, 11], [12, 10], [12, 9], [12, 8], [12, 7], [12, 6], [12, 5]], "ESCOLLO": [[9, 5], [8, 5], [7, 5], [6, 5], [5, 5], [4, 5], [3, 5]], "BALIZA": [[0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6]], "LENTE": [[7, 10], [8, 10], [9, 10], [10, 10], [11, 10]], "MAREA": [[5, 11], [6, 10], [7, 9], [8, 8], [9, 7]], "BRUMA": [[3, 1], [4, 1], [5, 1], [6, 1], [7, 1]], "BOYA": [[10, 0], [9, 0], [8, 0], [7, 0]], "FOCO": [[5, 9], [6, 8], [7, 7], [8, 6]]}, "alpha": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ", "enc": "MB MVA EFM GBSP TF BQBHP B MBT EJFA", "shift": 1, "times": ["22:00", "23:00"], "rooms": [["Almacén de aceite", "Almacén de aceite", "Almacén de aceite", "Cocina", "Cocina", "Recibidor"], ["Almacén de aceite", "Almacén de aceite", "Almacén de aceite", "Cocina", "Cocina", "Recibidor"], ["Almacén de aceite", "Almacén de aceite", "Salón de los guardas", "Cocina", "Cocina", "Recibidor"], ["Sala de la linterna", "Salón de los guardas", "Salón de los guardas", "Salón de los guardas", "Cocina", "Recibidor"], ["Sala de la linterna", "Sala de la linterna", "Salón de los guardas", "Salón de los guardas", "Cuarto de la radio", "Recibidor"], ["Sala de la linterna", "Sala de la linterna", "Cuarto de la radio", "Cuarto de la radio", "Cuarto de la radio", "Recibidor"]], "objs": [{"r": 5, "c": 1, "name": "mesa de cartas", "icon": "escritorio"}, {"r": 5, "c": 3, "name": "estantería de la radio", "icon": "estanteria"}, {"r": 4, "c": 3, "name": "cómoda", "icon": "estanteria"}, {"r": 3, "c": 2, "name": "armonio", "icon": "piano"}, {"r": 3, "c": 1, "name": "estufa de hierro", "icon": "chimenea"}, {"r": 2, "c": 3, "name": "fregadero", "icon": "fregadero"}, {"r": 1, "c": 4, "name": "mesa", "icon": "mesa"}, {"r": 1, "c": 1, "name": "barril de aceite", "icon": "barril"}, {"r": 4, "c": 5, "name": "planta", "icon": "planta"}, {"r": 1, "c": 5, "name": "planta", "icon": "planta"}], "roomNames": ["Sala de la linterna", "Cuarto de la radio", "Salón de los guardas", "Cocina", "Recibidor", "Almacén de aceite"], "crime": "Sala de la linterna", "clues": {"22:00": ["Dámaso estaba en la casilla E4.", "Bernardo estaba justo al lado de una mesa de cartas.", "Elvira compartía habitación con Dámaso.", "Elvira estaba en la Cocina.", "Gala estaba en la columna más a la izquierda.", "Fermín estaba en la columna más a la derecha.", "Carmen estaba en la fila superior del plano.", "Fermín estaba en la fila inferior del plano."], "23:00": ["Gala estaba en la casilla C1.", "Fermín estaba en la columna más a la izquierda.", "Fermín estaba justo al lado de una mesa de cartas.", "Bernardo estaba justo al lado de una planta.", "Gala estaba en alguna columna situada más al oeste que Bernardo (no tiene por qué ser contigua).", "Dámaso estaba justo al lado de una mesa.", "Elvira estaba en la columna más a la derecha."]}, "cards": [{"l": "A", "obj": "llave inglesa", "who": "Dámaso", "txt": "Dámaso baja al almacén de aceite a arreglar una válvula."}, {"l": "B", "obj": "catalejo", "who": "Fermín", "txt": "Fermín corre a la sala de la linterna al oír un golpe."}, {"l": "C", "obj": "botella", "who": "Carmen", "txt": "Carmen sale de la cocina con una botella de anís para los guardas."}, {"l": "D", "obj": "farolillo", "who": "Gala", "txt": "Gala cruza el recibidor con un farolillo encendido."}, {"l": "E", "obj": "cuerda", "who": "Bernardo", "txt": "Bernardo sube a la sala de la linterna y cierra la puerta."}, {"l": "F", "obj": "sextante", "who": "Elvira", "txt": "Elvira revisa sus cartas náuticas en el salón de los guardas."}], "notes": ["Lo de Dámaso ocurrió antes que lo de Gala (no necesariamente justo antes).", "Lo de Gala ocurrió antes que lo de Fermín (no necesariamente justo antes).", "Entre lo de Gala y lo de Dámaso ocurrió al menos otra cosa.", "Lo de Dámaso ocurrió justo después de lo de Elvira.", "Lo de Carmen fue lo primero que ocurrió esa noche."], "hashes": {"hidden": "9697e92bfd61f4b0273d0fbe652aa16f3ea237822fd2d10b2ce4e842fee1532f", "hour": "d2b91d5273d64ff9403abb213d645ffa57607a3e16da76cd78550d1a6b613d98", "planReal": "a4a7be65df9bab00ae4b97d7e0708eb68671aa8bc926752362c4cbe74c654983", "planDecoy": "5e8852483c1a9c9c1b5302482ef4c18f1e6b08ed44a28fee55b22f32e80617d3", "who": "7b978536c6b265e4de90ae5028616c49e1fe74a611c3aaf807ac474e83fcbe98", "order": "576447734a58240cd0a4987e3334cf8cc3923df72fd60b1112561b8f9bf760b4", "weapon": "54da653ea8ee0861481f9d32c097165f4d9261119ed72dd094e8d721c4fd002c", "acc": "89a7e8cc2bb2db97ce43031e7964a601a7e13e153cfdc48f9cdc07ee84bb39b8"}, "salt": "faro1950|"}</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById('data').textContent);
+const ML={account:"2657612",form:"205649546531833033",formDone:"205651587640591540"};
+const AMZ={v1:"https://www.amazon.es/dp/B0HR9P1ZNP",nav:"https://www.amazon.es/dp/B0HSM9RVM4"};
+const KEY="crimiclave_faro_v1";
+const def=()=>({email:"",step:0,found:[],hiddenOk:false,shift:0,hourOk:false,pos:{},planOk:false,whoOk:false,order:D.cards.map(c=>c.l),orderOk:false,weaponOk:false,accOk:false});
+let S=def();try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function h(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(D.salt+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const norm=s=>s.trim().toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/Ñ/g,"Ñ");
+const ph=who=>`img/fotos/${who}.jpg`;
+const IMG=(who,alt)=>`<img src="${ph(who)}" alt="${esc(alt)}" onerror="this.onerror=null;this.src='img/sil.svg'">`;
+const sus=n=>D.suspects.find(s=>s.name===n);
+let view=S.step, planTab=D.times[0], sel=null, msg={};
+
+/* ---------- pasos ---------- */
+const STEPS=["Expediente","1 Sopa","2 Cifrado","3 Plano","4 Orden","Acusar"];
+function maxStep(){ if(!S.email)return 0; if(!(S.found.length===D.words.length&&S.hiddenOk))return 1; if(!S.hourOk)return 2; if(!(S.planOk&&S.whoOk))return 3; if(!(S.orderOk&&S.weaponOk))return 4; return S.accOk?6:5 }
+function go(n){view=n;S.step=n;save();render();window.scrollTo(0,0)}
+
+function render(){
+  const mx=maxStep(); if(view>mx||(view===6&&!S.accOk))view=mx;
+  let html="";
+  if(S.email){
+    html+=`<div class="bar">${STEPS.map((t,i)=>`<button class="${i===view?"on":""} ${i<mx?"done":""}" ${i>mx?"disabled":""} data-go="${i}">${t}</button>`).join("")}</div>`;
+  }
+  html+='<div class="paper">'+[gate,p1,p2,p3,p4,acuse,final][S.email?view:0]()+'</div><p class="foot">Crimiclave · Legado Editorial · contacto@legadoeditorial.es</p>';
+  html='<img class="banner" src="img/banner.webp" alt="Crimiclave: pasatiempos de misterio y lógica para adultos">'+html;
+  $("#app").innerHTML=html; bind();
+}
+
+/* ---------- 0 portada / acceso ---------- */
+function cover(){return `<div class="cover"><div class="k">${esc(D.org)}</div><div class="k" style="margin-top:6px">EXPEDIENTE Nº ${esc(D.exp)}</div>
+<h1>EL CRIMEN<br>DEL FARO</h1><div class="small">${esc(D.where)}</div><div class="stamp">CONFIDENCIAL</div>
+<p class="type" style="font-size:17px;margin-top:14px">Cuatro pruebas encadenadas. Seis sospechosos. Un culpable.</p>
+<p class="small">Cada prueba te da lo que necesitas para la siguiente: no se puede saltar ninguna.</p></div>`}
+function gate(){
+  if(S.email){return intro()}
+  return cover()+`<h2 style="margin-top:22px">Abre el expediente</h2>
+<p>Un caso completo de <b>Crimiclave</b> para jugar en el móvil, gratis. Escribe tu email y empieza ahora: tardarás unos 15–25 minutos.</p>
+<form id="f" novalidate>
+<input type="email" id="em" placeholder="tu@email.com" autocomplete="email" inputmode="email" required>
+<label class="chk"><input type="checkbox" id="ck"><span>Quiero recibir por email nuevos casos y novedades de Crimiclave (Legado Editorial). Puedo darme de baja cuando quiera desde cualquier correo. Más información en la <a href="privacidad.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">política de privacidad</a>.</span></label>
+<div class="msg bad hide" id="fe"></div>
+<button class="btn full" id="fb">Abrir el expediente</button>
+</form>
+<p class="small">Recibirás un correo para confirmar tu suscripción. Tu progreso se guarda en este dispositivo. Responsable: Legado Editorial. Solo usaremos tu email para enviarte estos contenidos.</p>`}
+function intro(){
+  const v=`<div class="victim">${IMG("victima","Aurelio Santalla")}<div><b>La víctima</b><br>${esc(D.victim)}</div></div>`;
+  return cover()+`<h2 style="margin-top:22px">Informe del inspector Lago</h2><p>${esc(D.rep)}</p><p>${esc(D.story)}</p><p>${esc(D.note)}</p>
+<p>Tu trabajo: encontrar la palabra, descifrar el mensaje, colocar a los sospechosos en el plano a la hora correcta y ordenar los hechos de la noche. Al final, firmar tu acusación.</p>${v}
+<h3>Los seis sospechosos</h3><div class="sus">${D.suspects.map(s=>`<div class="c">${IMG(s.init,s.full)}<span class="i">${s.init}</span><div class="t"><b>${esc(s.full)}</b>${esc(s.role)}<br><i>${esc(s.motive)}.</i></div></div>`).join("")}</div>
+<p style="margin-top:18px"><button class="btn full" data-go="1">Empezar la investigación</button></p>`}
+
+/* ---------- 1 sopa ---------- */
+let drag=null;
+function foundSet(){const s=new Set();S.found.forEach(w=>D.placed[w].forEach(c=>s.add(c[0]+","+c[1])));if(S.hiddenOk)D.placed[D.hidden].forEach(c=>s.add("h"+c[0]+","+c[1]));return s}
+function p1(){
+  const fs=foundSet(),done=S.found.length===D.words.length;
+  let cells="";for(let r=0;r<14;r++)for(let c=0;c<14;c++){const k=r+","+c;cells+=`<div data-r="${r}" data-c="${c}" class="${fs.has("h"+k)?"h":fs.has(k)?"f":""}">${D.soup[r][c]}</div>`}
+  return `<h2>Prueba 1 · La sopa del faro</h2>
+<p>Localiza las diez palabras de la lista. Se esconden en cualquier dirección (también al revés). Hay una undécima palabra que no figura en la lista: es la clave del mensaje cifrado.</p>
+<p class="small">Arrastra el dedo sobre las letras, en línea recta, para marcar una palabra.</p>
+<div class="soup" id="soup">${cells}</div>
+<div class="words">${D.words.map(w=>`<span class="${S.found.includes(w)?"f":""}">${w}</span>`).join("")}</div>
+<p class="small">${S.found.length}/${D.words.length} encontradas</p>
+${done?`<h3>Palabra oculta</h3><p>${esc(D.sopaHint)}</p>${S.hiddenOk?`<div class="msg ok">Palabra oculta: <b>${D.hidden}</b>. ¡Correcto!</div><button class="btn full" data-go="2">Siguiente prueba: el papel cifrado</button>`:`<div class="row"><input type="text" id="hw" placeholder="Escribe la palabra oculta" autocapitalize="characters" style="flex:1"><button class="btn" id="hb">Comprobar</button></div>${msg.hid?`<div class="msg bad">${msg.hid}</div>`:""}`}`:""}`}
+function cellAt(x,y){const e=document.elementFromPoint(x,y);if(e&&e.dataset&&e.dataset.r!==undefined)return{r:+e.dataset.r,c:+e.dataset.c};return null}
+function line(a,b){
+  let dr=b.r-a.r,dc=b.c-a.c;if(!dr&&!dc)return[a];
+  const ang=Math.round(Math.atan2(dr,dc)/(Math.PI/4)),dirs={0:[0,1],1:[1,1],2:[1,0],3:[1,-1],4:[0,-1],"-4":[0,-1],"-1":[-1,1],"-2":[-1,0],"-3":[-1,-1]},d=dirs[ang];
+  const n=Math.max(Math.abs(dr),Math.abs(dc)),out=[];
+  for(let i=0;i<=n;i++){const r=a.r+d[0]*i,c=a.c+d[1]*i;if(r<0||c<0||r>13||c>13)break;out.push({r,c})}return out}
+function paintSel(cells){document.querySelectorAll("#soup div.s").forEach(e=>e.classList.remove("s"));
+  cells.forEach(p=>{const e=document.querySelector(`#soup div[data-r="${p.r}"][data-c="${p.c}"]`);if(e)e.classList.add("s")})}
+async function endDrag(){
+  if(!drag)return;const cells=drag.cells;drag=null;paintSel([]);
+  if(cells.length<3)return;
+  const w=cells.map(p=>D.soup[p.r][p.c]).join(""),rv=[...w].reverse().join("");
+  const hit=[w,rv].find(x=>D.words.includes(x)&&!S.found.includes(x));
+  if(hit){S.found.push(hit);save();render();return}
+  if(!S.hiddenOk&&[w,rv].includes(D.hidden)&&S.found.length===D.words.length){S.hiddenOk=true;save();render()}
+  else if([w,rv].includes(D.hidden)){msg.hid="Esa es la palabra oculta, pero primero encuentra las diez de la lista.";render()}}
+function bindSoup(){const g=$("#soup");if(!g)return;
+  g.addEventListener("pointerdown",e=>{const c=cellAt(e.clientX,e.clientY);if(!c)return;g.setPointerCapture(e.pointerId);drag={a:c,cells:[c]};paintSel([c]);e.preventDefault()});
+  g.addEventListener("pointermove",e=>{if(!drag)return;const c=cellAt(e.clientX,e.clientY);if(!c)return;drag.cells=line(drag.a,c);paintSel(drag.cells)});
+  g.addEventListener("pointerup",endDrag);g.addEventListener("pointercancel",()=>{drag=null;paintSel([])});
+  const hb=$("#hb");if(hb)hb.onclick=async()=>{const v=norm($("#hw").value);if(await h(v)===D.hashes.hidden){S.hiddenOk=true;msg.hid="";save();render()}else{msg.hid="No es esa. Relee la pista y busca en la sopa una palabra que no esté en la lista.";render()}}}
+
+/* ---------- 2 cifrado ---------- */
+function decode(sh){return[...D.enc].map(ch=>{const i=D.alpha.indexOf(ch);return i<0?ch:D.alpha[(i-sh+27*9)%27]}).join("")}
+function p2(){
+  const dec=decode(S.shift),words=D.enc.split(" "),dw=dec.split(" "),A=D.alpha;
+  const okKey=S.shift===D.shift;
+  return `<h2>Prueba 2 · Papel cifrado</h2>
+<p>En el mensaje, la inicial de la palabra oculta (<b>${D.hidden[0]}</b>) representa la <b>A</b>, y así hasta cerrar el círculo (el alfabeto lleva Ñ). Gira la rueda hasta que la A se escriba con esa letra y el mensaje se vuelva legible.</p>
+<div class="shift"><button data-sh="-1" aria-label="anterior">◀</button><div>A se escribe: <b style="font-size:28px">${A[S.shift]}</b></div><button data-sh="1" aria-label="siguiente">▶</button></div>
+<div class="alpha">${[...A].map(c=>`<span>${c}</span>`).join("")}</div>
+<div class="alpha">${[...A].map((c,i)=>`<span class="r2">${A[(i+S.shift)%27]}</span>`).join("")}</div>
+<p class="small" style="margin-top:0">Arriba: letra real. Abajo: letra con la que aparece en el mensaje.</p>
+<div class="ciph">${words.map((w,i)=>`<div class="w">${[...w].map((c,j)=>`<div class="l"><i>${c}</i><b>${dw[i][j]}</b></div>`).join("")}</div>`).join("")}</div>
+${okKey?`<div class="msg ok">Mensaje: <b>${esc(dec)}</b></div>
+<h3>¿Qué hora dice el mensaje?</h3><p class="small">El mensaje dice que todo ocurrió a esa hora de la noche. Elige cuál de las dos horas de declaración corresponde.</p>
+<div class="chips">${D.times.map(t=>`<button data-hr="${t}" class="${S.hourOk&&t===D.times[0]?"sel":""}">${t}</button>`).join("")}</div>${msg.hr?`<div class="msg bad">${msg.hr}</div>`:""}
+${S.hourOk?`<div class="msg ok">La luz se apagó a las ${D.times[0]}. Esa es la hora que cuenta.</div><button class="btn full" data-go="3">Siguiente prueba: el plano</button>`:""}`:`<p class="small">Sigue girando: aún no se lee.</p>`}`}
+function bind2(){document.querySelectorAll("[data-sh]").forEach(b=>b.onclick=()=>{S.shift=(S.shift+ +b.dataset.sh+27)%27;save();render()});
+  document.querySelectorAll("[data-hr]").forEach(b=>b.onclick=async()=>{if(await h(b.dataset.hr)===D.hashes.hour){S.hourOk=true;msg.hr="";save();render()}else{msg.hr="Esa no es la hora del mensaje. Relee las palabras descifradas.";render()}})}
+
+/* ---------- 3 plano ---------- */
+const HATCH=["d1","h","dots","cross","v","d2"];
+function planSVG(){
+  const C=64,M=22,W=M+6*C+4,Hh=M+6*C+4;
+  const cn=D.roomNames,obj={};D.objs.forEach(o=>obj[o.r+","+o.c]=o);
+  let s=`<svg class="plan" viewBox="0 0 ${W} ${Hh}" id="plan"><defs>
+<pattern id="d1" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#777" stroke-width=".7"/></pattern>
+<pattern id="d2" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 6L2 10M0 0L8 8M6 -2L10 2" stroke="#777" stroke-width=".7"/></pattern>
+<pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3H6" stroke="#777" stroke-width=".7"/></pattern>
+<pattern id="v" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M3 0V6" stroke="#777" stroke-width=".7"/></pattern>
+<pattern id="cross" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 4.5H9M4.5 0V9" stroke="#777" stroke-width=".6"/></pattern>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r=".9" fill="#777"/></pattern></defs>`;
+  s+=`<g transform="translate(${M},${M})">`;
+  "ABCDEF".split("").forEach((l,i)=>s+=`<text x="${i*C+C/2}" y="-7" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="13">${l}</text><text x="-9" y="${i*C+C/2+5}" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="13">${i+1}</text>`);
+  for(let r=0;r<6;r++)for(let c=0;c<6;c++){const k=r+","+c,x=c*C,y=r*C;
+    if(obj[k])s+=`<rect x="${x}" y="${y}" width="${C}" height="${C}" fill="#d2d2d2"/>`;
+    else s+=`<rect x="${x}" y="${y}" width="${C}" height="${C}" fill="#fff"/><rect x="${x}" y="${y}" width="${C}" height="${C}" fill="url(#${HATCH[cn.indexOf(D.rooms[r][c])]})"/>`;
+    s+=`<rect x="${x}" y="${y}" width="${C}" height="${C}" fill="none" stroke="#555" stroke-width=".6" data-cell="${k}" style="pointer-events:all"/>`}
+  for(let r=0;r<6;r++)for(let c=0;c<6;c++){const x=c*C,y=r*C;
+    if(c<5&&D.rooms[r][c]!==D.rooms[r][c+1])s+=`<line x1="${x+C}" y1="${y}" x2="${x+C}" y2="${y+C}" stroke="#000" stroke-width="3.4"/>`;
+    if(r<5&&D.rooms[r][c]!==D.rooms[r+1][c])s+=`<line x1="${x}" y1="${y+C}" x2="${x+C}" y2="${y+C}" stroke="#000" stroke-width="3.4"/>`}
+  s+=`<rect width="${6*C}" height="${6*C}" fill="none" stroke="#000" stroke-width="4" pointer-events="none"/>`;
+  D.objs.forEach(o=>{const x=o.c*C,y=o.r*C;s+=`<image href="img/ico/${o.icon}.png" x="${x+5}" y="${y+4}" width="${C-10}" height="${C-14}" pointer-events="none"/><text x="${x+C/2}" y="${y+C-3}" text-anchor="middle" font-family="Courier Prime" font-size="${o.name.length>11?6:7.2}" fill="#000" stroke="#d2d2d2" stroke-width="2.5" paint-order="stroke" pointer-events="none">${esc(o.name)}</text>`});
+  const seen={};for(let r=0;r<6;r++)for(let c=0;c<6;c++){const rm=D.rooms[r][c];if(!seen[rm]&&!obj[r+","+c]){seen[rm]=1;
+    const x=c*C,y=r*C,words=rm.toUpperCase().split(" "),lines=[];let cur="";words.forEach(w=>{const t=(cur+" "+w).trim();if(t.length*5.2<=C-8||!cur)cur=t;else{lines.push(cur);cur=w}});lines.push(cur);
+    const fs=Math.min(8,(C-8)/(Math.max(...lines.map(l=>l.length))*0.62));
+    lines.forEach((l,i)=>s+=`<rect x="${x+3}" y="${y+3+i*(fs+4)}" width="${l.length*fs*0.62+6}" height="${fs+3}" fill="#000" pointer-events="none"/><text x="${x+6}" y="${y+3+i*(fs+4)+fs}" font-family="Courier Prime" font-weight="700" font-size="${fs}" fill="#fff" pointer-events="none">${esc(l)}</text>`)}}
+  D.suspects.forEach(sp=>{const p=S.pos[sp.name];if(!p)return;const cx=p[1]*C+C/2,cy=p[0]*C+C/2;
+    s+=`<g pointer-events="none"><circle cx="${cx}" cy="${cy}" r="${sel===sp.name?21:19}" fill="${sel===sp.name?"#fff":"#7a0d07"}" stroke="#2a0805" stroke-width="3"/><text x="${cx}" y="${cy+7}" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="20" fill="${sel===sp.name?"#7a0d07":"#f0c05d"}">${sp.init}</text></g>`});
+  return s+"</g></svg>"}
+function p3(){
+  const all=D.suspects.every(s=>S.pos[s.name]);
+  return `<h2>Prueba 3 · El plano del faro</h2>
+<p>Usa solo el juego de declaraciones de la hora que dice el mensaje (<b>${D.times[0]}</b>); el otro describe un momento distinto de la noche. Coloca a cada sospechoso: un sospechoso por fila y por columna. Casilla gris con mueble = bloqueada. «Al lado» significa que comparten un lado, no una esquina.</p>
+<div class="tabs">${D.times.map(t=>`<button data-tab="${t}" class="${t===planTab?"on":""}">A las ${t}</button>`).join("")}</div>
+<ol class="cl">${D.clues[planTab].map(c=>`<li>${esc(c)}</li>`).join("")}</ol>
+<h3>Coloca a los sospechosos</h3><p class="small">Toca un sospechoso y luego una casilla. Toca una ficha del plano para moverla.</p>
+<div class="pal">${D.suspects.map(s=>`<button data-sel="${s.name}" class="${sel===s.name?"sel":""} ${S.pos[s.name]?"placed":""}"><i>${s.init}</i>${esc(s.name)}</button>`).join("")}</div>
+${planSVG()}
+<div class="row"><button class="btn" id="pc" ${all?"":"disabled"}>Comprobar plano</button><button class="btn ghost" id="pr">Vaciar</button></div>
+${msg.pl?`<div class="msg ${msg.plOk?"ok":"bad"}">${msg.pl}</div>`:""}
+${S.planOk?`<h3>La pregunta del inspector</h3><p><b>¿Quién estaba en la ${esc(D.crime.toLowerCase())}, junto a la víctima?</b></p><div class="chips">${D.suspects.map(s=>`<button data-who="${s.name}" class="${S.whoOk&&s.name==="Bernardo"?"sel":""}">${esc(s.name)}</button>`).join("")}</div>${msg.who?`<div class="msg bad">${msg.who}</div>`:""}`:""}
+${S.planOk&&S.whoOk?`<div class="msg ok">Correcto. Anota ese nombre: es tu principal sospechoso.</div><button class="btn full" data-go="4">Última prueba: la noche, minuto a minuto</button>`:""}`}
+const posKey=p=>Object.keys(p).sort().map(n=>`${n}:${p[n][0]},${p[n][1]}`).join(";");
+function bind3(){
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{planTab=b.dataset.tab;render()});
+  document.querySelectorAll("[data-sel]").forEach(b=>b.onclick=()=>{sel=sel===b.dataset.sel?null:b.dataset.sel;render()});
+  const pl=$("#plan");if(pl)pl.addEventListener("click",e=>{const t=e.target.closest("[data-cell]");if(!t)return;
+    const [r,c]=t.dataset.cell.split(",").map(Number);if(D.objs.some(o=>o.r===r&&o.c===c))return;
+    const at=Object.keys(S.pos).find(n=>S.pos[n][0]===r&&S.pos[n][1]===c);
+    if(sel){if(at&&at!==sel)delete S.pos[at];S.pos[sel]=[r,c];sel=null;msg.pl="";S.planOk=false;S.whoOk=false;save();render()}
+    else if(at){sel=at;delete S.pos[at];S.planOk=false;S.whoOk=false;save();render()}});
+  const pc=$("#pc");if(pc)pc.onclick=async()=>{const k=await h(posKey(S.pos));
+    if(k===D.hashes.planReal){S.planOk=true;msg.pl="Plano correcto: todas las declaraciones de las "+D.times[0]+" encajan.";msg.plOk=true}
+    else if(k===D.hashes.planDecoy){msg.pl="Esa colocación es coherente, pero con las declaraciones de otra hora. Relee el mensaje cifrado.";msg.plOk=false}
+    else{msg.pl="Algo no cuadra. Revisa cada declaración, y recuerda: una persona por fila y por columna.";msg.plOk=false}
+    save();render()};
+  const pr=$("#pr");if(pr)pr.onclick=()=>{S.pos={};S.planOk=false;S.whoOk=false;sel=null;msg.pl="";save();render()};
+  document.querySelectorAll("[data-who]").forEach(b=>b.onclick=async()=>{if(await h(b.dataset.who)===D.hashes.who){S.whoOk=true;msg.who="";save();render()}else{msg.who="No. Mira quién ha quedado en esa habitación en tu plano.";render()}})}
+
+/* ---------- 4 orden ---------- */
+function p4(){
+  const card=l=>D.cards.find(c=>c.l===l);
+  return `<h2>Prueba 4 · La noche, minuto a minuto</h2>
+<p>Estos seis hechos ocurrieron esa noche, uno detrás de otro. Ordénalos con las notas del comisario (usa ▲ ▼). Cada hecho lleva un objeto.</p>
+<h3>Notas del comisario</h3><ol class="cl" style="border-top:2px solid var(--ink)">${D.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ol>
+<h3>Tu orden (del primero al último)</h3>
+${S.order.map((l,i)=>{const c=card(l);return `<div class="card"><div class="n">${i+1}</div><div class="b"><b>${l}.</b> ${esc(c.txt)}<small>OBJETO: ${esc(c.obj)}</small></div>${S.orderOk?"":`<div class="mv"><button data-mv="${i},-1" aria-label="subir">▲</button><button data-mv="${i},1" aria-label="bajar">▼</button></div>`}</div>`}).join("")}
+${S.orderOk?`<div class="msg ok">Orden correcto: ${S.order.join("-")}.</div>`:`<button class="btn full" id="oc">Comprobar orden</button>${msg.or?`<div class="msg bad">${msg.or}</div>`:""}`}
+${S.orderOk?`<h3>El arma del crimen</h3><p><b>Regla:</b> el arma es el objeto del hecho que ocurrió justo antes del que protagoniza el culpable de la prueba 3.</p><div class="chips">${D.cards.map(c=>`<button data-wp="${esc(c.obj)}" class="${S.weaponOk&&c.obj==="llave inglesa"?"sel":""}">${esc(c.obj)}</button>`).join("")}</div>${msg.wp?`<div class="msg bad">${msg.wp}</div>`:""}`:""}
+${S.orderOk&&S.weaponOk?`<div class="msg ok">Arma: llave inglesa.</div><button class="btn full" data-go="5">Firmar la acusación</button>`:""}`}
+function bind4(){
+  document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const[i,d]=b.dataset.mv.split(",").map(Number),j=i+d;if(j<0||j>5)return;[S.order[i],S.order[j]]=[S.order[j],S.order[i]];save();render()});
+  const oc=$("#oc");if(oc)oc.onclick=async()=>{if(await h(S.order.join(""))===D.hashes.order){S.orderOk=true;msg.or="";save();render()}else{msg.or="Ese orden no cumple todas las notas. Compruébalas una a una.";render()}};
+  document.querySelectorAll("[data-wp]").forEach(b=>b.onclick=async()=>{if(await h(b.dataset.wp)===D.hashes.weapon){S.weaponOk=true;msg.wp="";save();render()}else{msg.wp="No. Busca el hecho justo anterior al del culpable en tu orden.";render()}})}
+
+/* ---------- 5 acusación ---------- */
+function acuse(){
+  const sel1=(id,opts)=>`<select id="${id}"><option value="">— elige —</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`;
+  return `<h2>Acusación formal</h2><p>Firma tu acusación. Solo hay una combinación correcta.</p>
+<div class="acc"><label>EL CULPABLE ES</label>${sel1("a1",D.suspects.map(s=>s.name))}<label>EL ARMA FUE</label>${sel1("a2",D.cards.map(c=>c.obj))}
+<label>EL LUGAR DEL CRIMEN</label>${sel1("a3",D.roomNames)}<label>HORA DEL CRIMEN</label>${sel1("a4",D.times)}
+<p style="margin-top:14px"><button class="btn full" id="ab">Firmar y entregar</button></p>${msg.ac?`<div class="msg bad">${msg.ac}</div>`:""}</div>`}
+function bind5(){const b=$("#ab");if(b)b.onclick=async()=>{const v=["a1","a2","a3","a4"].map(i=>$("#"+i).value);if(v.some(x=>!x)){msg.ac="Rellena los cuatro campos.";render();return}
+  if(await h(v.join("|"))===D.hashes.acc){S.accOk=true;save();if(!S.doneSent&&S.email){S.doneSent=true;save();try{await subscribe(S.email,ML.formDone)}catch(e){S.doneSent=false;save()}}go(6)}else{msg.ac="El comisario no la acepta: algún dato no cuadra. Revisa lo que has ido descubriendo.";render()}}}
+
+/* ---------- final ---------- */
+function final(){return `<div class="final"><img class="em" src="img/emblema.png" alt=""><br><div class="big">CASO CERRADO</div></div>
+<h2>Así ocurrió</h2>
+<p>A las diez en punto, mientras el temporal apagaba la luz de la linterna, <b>Bernardo Lires</b> subió a la sala y cerró la puerta tras de sí. Aurelio Santalla pensaba pedir su traslado y dejarlo sin destino. Bernardo sabía que no tendría otra ocasión y tomó la <b>llave inglesa</b> que Dámaso había dejado en el almacén de aceite, justo antes, al ir a arreglar una válvula.</p>
+<p>La hora tachada en el libro de guardias y el mensaje cifrado fueron su error: situaban la noche donde él no quería. El resto de los sospechosos contaron cada uno lo que vio… y entre todos, minuto a minuto, no dejaron hueco para otra versión.</p>
+<p class="small">Obra de ficción: personajes, lugares y hechos imaginarios.</p>
+<h2 style="margin-top:26px">¿Quieres más casos?</h2>
+<p>Esto es una muestra de <b>Crimiclave</b>: mismas pruebas, más expedientes y más planos de lógica para resolver sobre papel.</p>
+<a class="book" href="${AMZ.v1}" target="_blank" rel="noopener"><b>Crimiclave · Vol. 1</b><br>10 expedientes encadenados y 50 planos de lógica, con las soluciones dentro del libro. <u>Ver en Amazon →</u></a>
+<a class="book" href="${AMZ.nav}" target="_blank" rel="noopener"><b>Crimiclave Navidad</b><br>La misma mecánica, con casos ambientados en Navidad. <u>Ver en Amazon →</u></a>
+<p>Te avisaremos por email cuando salga el siguiente caso jugable.</p>
+<div class="row"><button class="btn" id="sh">Compartir el caso</button><button class="btn ghost" id="rs">Volver a jugar</button></div>`}
+function bind6(){const sh=$("#sh");if(sh)sh.onclick=async()=>{const u=location.href.split("?")[0],t="He resuelto El crimen del faro (Crimiclave). ¿Y tú?";
+  try{if(navigator.share)await navigator.share({title:"El crimen del faro",text:t,url:u});else{await navigator.clipboard.writeText(t+" "+u);sh.textContent="Enlace copiado"}}catch(e){}};
+  const rs=$("#rs");if(rs)rs.onclick=()=>{if(confirm("¿Borrar tu progreso y empezar de nuevo?")){const em=S.email;S=def();S.email=em;sel=null;msg={};save();go(1)}}}
+
+/* ---------- gate ---------- */
+async function subscribe(email,formId){formId=formId||ML.form;
+  const p=new URLSearchParams(location.search);
+  const src=(p.get("utm_source")||p.get("src")||(document.referrer?new URL(document.referrer).hostname:"directo")).slice(0,40);
+  const fd=new FormData();fd.append("fields[email]",email);fd.append("fields[origen]","faro-"+src);fd.append("ml-submit","1");fd.append("anticsrf","true");
+  await fetch(`https://assets.mailerlite.com/jsonp/${ML.account}/forms/${formId}/subscribe`,{method:"POST",body:fd,mode:"no-cors"})}
+function bindGate(){const f=$("#f");if(!f)return;
+  f.addEventListener("submit",async e=>{e.preventDefault();const em=$("#em").value.trim(),fe=$("#fe");fe.classList.add("hide");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){fe.textContent="Escribe un email válido.";fe.classList.remove("hide");return}
+    if(!$("#ck").checked){fe.textContent="Marca la casilla para poder enviarte los casos por email.";fe.classList.remove("hide");return}
+    $("#fb").disabled=true;$("#fb").textContent="Abriendo…";
+    try{await subscribe(em)}catch(err){fe.textContent="No hemos podido registrar tu email. Revisa tu conexión e inténtalo de nuevo.";fe.classList.remove("hide");$("#fb").disabled=false;$("#fb").textContent="Abrir el expediente";return}
+    S.email=em;S.step=0;save();view=0;render()})}
+function bind(){
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go));
+  bindGate();bindSoup();bind2();bind3();bind4();bind5();bind6()}
+render();
+</script>
+</body>
+</html>

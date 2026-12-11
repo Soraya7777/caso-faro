@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#120304"><link rel="icon" href="img/favicon.png"><title>El voto de silencio · Crimiclave</title>
+<meta name="description" content="Caso 02 de Crimiclave: cinco pruebas encadenadas en un convento de clausura. Cuatro sospechosos, un culpable. ¿Lo resuelves?">
+<meta property="og:title" content="El voto de silencio · Crimiclave">
+<meta property="og:description" content="Cinco pruebas encadenadas. Cuatro sospechosos. Un culpable. ¿Lo resuelves?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120304;--paper:#f4e3bd;--paper2:#fbf3dc;--ink:#1b0b08;--mid:#6b4a36;--line:#2a2a2a;--hi:#e2c88f;--crim:#8f0f08;--crim2:#5d0f07;--blood:#d4201a;--gold:#f0c05d;--gold2:#cb9043;--ok:#1d5c2e;--bad:#a11510}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;color:var(--paper);background:var(--bg) radial-gradient(ellipse at 50% 0,#3d0b07 0,#120304 60%) no-repeat;min-height:100vh;font:16px/1.5 "Courier Prime",Courier,monospace}
+.wrap{max-width:640px;margin:0 auto;padding:12px 12px 50px}
+.banner{display:block;width:100%;height:auto;margin:0 auto 10px}
+.paper{background:var(--paper) linear-gradient(180deg,#f7e9c6,#efdcae);color:var(--ink);border:3px solid var(--gold2);box-shadow:0 0 0 3px var(--crim2),0 14px 40px rgba(0,0,0,.65);padding:18px 16px 26px;border-radius:3px}
+h1,h2,h3,.type{font-family:"Special Elite","Courier Prime",monospace;font-weight:400}
+h1{font-size:44px;line-height:1;margin:.2em 0 .1em;letter-spacing:.02em;text-align:center}
+h2{font-size:24px;margin:.2em 0;border-bottom:3px solid var(--crim);padding-bottom:6px;color:var(--crim2)}
+h3{font-size:17px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--crim)}
+p{margin:.5em 0}
+.small{font-size:13px;color:var(--mid)}
+.bar{display:flex;gap:4px;margin:6px 0 12px;flex-wrap:wrap}
+.bar button{flex:1;min-width:0;border:2px solid var(--gold2);background:rgba(0,0,0,.35);padding:7px 1px;font:700 10px "Courier Prime";cursor:pointer;color:var(--gold)}
+.bar button.on{background:var(--gold);color:#2a0b07;border-color:var(--gold)}
+.bar button.done:not(.on){background:var(--crim2);color:var(--paper)}
+.bar button:disabled{opacity:.35;cursor:default}
+.stamp{display:inline-block;border:3px solid var(--blood);color:var(--blood);padding:2px 10px;font:700 14px "Courier Prime";letter-spacing:.12em;transform:rotate(-4deg);margin:4px 0}
+.btn{display:inline-block;border:3px solid var(--gold2);background:linear-gradient(180deg,#b01510,var(--crim));color:var(--gold);padding:12px 18px;font:700 16px "Courier Prime";cursor:pointer;text-decoration:none;text-align:center;border-radius:6px}
+.btn.ghost{background:transparent;color:var(--crim);border-color:var(--crim)}
+.btn:disabled{opacity:.4}
+.btn.full{display:block;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input[type=email],input[type=text],select{width:100%;font:16px "Courier Prime";padding:12px;border:3px solid var(--crim2);background:#fffaf0;color:var(--ink);border-radius:0}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mid);margin:10px 0}
+label.chk input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--crim)}
+.msg{margin:10px 0;padding:10px 12px;border:2px solid var(--ink);background:#fffaf0}
+.msg.ok{border-color:var(--ok);color:var(--ok)}.msg.bad{border-color:var(--bad);color:var(--bad)}
+.cover{border:4px solid var(--gold2);padding:22px 14px 18px;text-align:center;background:radial-gradient(ellipse at 50% 0,#7a0d07 0,#2a0805 75%);color:var(--paper);outline:3px solid var(--crim2);outline-offset:-10px}
+.cover h1{color:#fff4dc;text-shadow:0 2px 0 #a8100b,0 0 22px rgba(212,32,26,.7)}
+.cover .k{font:700 12px "Courier Prime";letter-spacing:.16em;color:var(--gold)}
+.cover .stamp{color:var(--gold);border-color:var(--gold)}
+.cover .small{color:#e8c9a0}
+.sus{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sus .c{border:2px solid var(--crim2);background:var(--paper2);position:relative}
+.sus img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-bottom:2px solid var(--crim2);filter:grayscale(1) sepia(.25)}
+.sus .t{padding:6px 8px 8px;font-size:12.5px;line-height:1.3}
+.sus .t b{font-size:14px;display:block}
+.sus .i{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;background:var(--crim);color:var(--gold);display:grid;place-items:center;font:700 14px "Courier Prime"}
+.victim{display:flex;gap:12px;align-items:center;border:2px dashed var(--crim);padding:8px;margin:12px 0;background:rgba(255,250,240,.5)}
+.victim img{width:84px;height:84px;object-fit:cover;filter:grayscale(1) sepia(.25);border:2px solid var(--crim2);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:2px solid var(--crim2);background:#fffaf0;padding:8px 10px;font:700 14px "Courier Prime";cursor:pointer;color:var(--ink)}
+.chips button.sel{background:var(--crim);color:var(--gold)}
+.acc{border:4px solid var(--crim2);padding:14px;background:var(--paper2)}
+.acc label{display:block;font:700 12px "Courier Prime";letter-spacing:.08em;margin:10px 0 4px;color:var(--crim)}
+.final{text-align:center}.final img.em{width:120px;height:120px;margin:0 auto}.final .big{font:700 30px "Special Elite";border:5px solid var(--blood);color:var(--blood);display:inline-block;padding:4px 16px;transform:rotate(-5deg);margin:14px 0}
+.book{display:block;border:3px solid var(--crim2);padding:12px;margin:10px 0;text-decoration:none;color:var(--ink);background:var(--paper2)}
+.book b{font-family:"Special Elite";font-size:18px;font-weight:400;color:var(--crim)}
+.foot{text-align:center;color:#b99a76;font-size:12px;margin:16px 0 0}
+ol.cl{margin:0;padding:10px 12px 10px 34px;border:2px solid var(--crim2);background:var(--paper2);font-size:14.5px}
+ol.cl li{margin:4px 0}
+/* sudoku */
+.sdk{display:grid;grid-template-columns:repeat(9,1fr);border:3px solid var(--crim2);background:var(--paper2);margin:8px 0}
+.sdk div{aspect-ratio:1;display:grid;place-items:center;font:700 clamp(13px,3.8vw,20px) "Courier Prime";border:.5px solid #d9c79a;color:var(--ink)}
+.sdk div.mk{background:var(--crim);color:var(--gold)}.sdk div.empty{color:#ccc}
+.sdk div.bR{border-right:2.5px solid var(--ink)}.sdk div.bB{border-bottom:2.5px solid var(--ink)}
+/* crossword */
+.cw{display:grid;grid-template-columns:repeat(12,1fr);border:2px solid var(--crim2);background:var(--ink);margin:8px 0;gap:1px}
+.cw div{aspect-ratio:1;display:grid;place-items:center;font:700 clamp(10px,2.8vw,15px) "Courier Prime"}
+.cw .e{background:var(--ink)}.cw .c{background:var(--paper2);color:var(--ink)}.cw .hi{background:var(--gold);color:var(--crim);font-weight:700}.cw .bl{background:#e8dcc0}
+.cwdef{display:flex;gap:6px;align-items:center;margin:5px 0}
+.cwdef i{width:22px;height:22px;border-radius:50%;background:var(--crim);color:var(--gold);display:grid;place-items:center;font:700 11px "Courier Prime";flex:none;font-style:normal}
+.cwdef span.done{color:var(--ok);font-weight:700}
+/* cipher key */
+.ktab{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 0}
+.ktab div{text-align:center;border:2px solid var(--crim2);background:var(--paper2);padding:5px 2px;font:700 13px "Courier Prime"}
+.ktab div b{display:block;font-size:16px;color:var(--crim)}
+.ktab input.ci{width:28px;font:700 16px "Courier Prime";text-align:center;padding:3px;border:2px solid var(--crim);background:#fffaf0;text-transform:uppercase}
+/* cipher message */
+.cmsg{display:flex;flex-wrap:wrap;gap:8px 12px;margin:10px 0;font-family:"Courier Prime"}
+.cmsg .cword{display:flex}.cmsg .clet{width:22px;text-align:center}
+.cmsg .clet .cn{font-size:10px;color:var(--mid);line-height:1.2}
+.cmsg .clet .cv{font:700 18px "Courier Prime";min-height:24px;border-bottom:2px solid var(--ink);line-height:1.3}
+.cmsg .clet .cv.kn{color:var(--ink)}.cmsg .clet .cv.uk{color:var(--crim)}
+/* floor plan */
+svg.plano{width:100%;max-width:420px;display:block;margin:8px auto;background:#fffaf0;border:2px solid var(--crim2)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script type="application/json" id="data">{
+"slug":"convento1954","salt":"convento1954|","nogate":true,"exp":"1954-0115",
+"org":"OBISPADO DE CASTILLA · ARCHIVO DIOCESANO",
+"where":"Convento de Sta. Clara de las Nieves, Hontanares — Enero 1954",
+"h1":"EL VOTO<br>DE SILENCIO","title":"El voto de silencio",
+"inspName":"Padre Visitador",
+"rep":"Madre Beatriz, madre superiora del convento de Santa Clara de las Nieves, fue hallada muerta en su celda al amanecer del 15 de enero de 1954. La taza de tisana que tomaba cada noche estaba vacía junto a su cama.",
+"story":"El médico del pueblo confirmó envenenamiento con belladona, una planta que crece en el huerto del propio convento. Solo cuatro personas tuvieron acceso a la cocina donde se preparó la tisana aquella tarde.",
+"victim":"Madre Beatriz, 62 años, madre superiora.",
+"suspects":[
+{"name":"Sor Lucía","full":"Sor Lucía","role":"Herborista del convento","init":"L","img":"lucia","motive":"Madre Beatriz iba a cerrar el huerto medicinal y enviarla a Burgos"},
+{"name":"Padre Damián","full":"Padre Damián","role":"Capellán del convento","init":"D","img":"damian","motive":"Madre Beatriz descubrió que desviaba las limosnas para cubrir deudas de juego"},
+{"name":"Carmen","full":"Carmen Vidal","role":"Cocinera seglar","init":"C","img":"carmen","motive":"Madre Beatriz la pilló robando comida y pensaba echarla sin referencias"},
+{"name":"Sor Inés","full":"Sor Inés","role":"Novicia","init":"I","img":"ines","motive":"Su familia la metió en el convento, ella suplicó irse y Madre Beatriz se negó"}],
+"logicClues":[
+"Carmen estaba en la cocina a las 19:30 (recogiendo el refectorio).",
+"A las 20:00, tres personas estaban en la capilla (completas); Carmen no, estaba en su celda.",
+"Sor Inés estuvo en la capilla tanto a las 18:15 como a las 20:00.",
+"A las 20:45, Padre Damián no estaba ni en la capilla ni en la cocina.",
+"Sor Lucía no estuvo en la cocina a las 18:15 (estaba cantando en vísperas).",
+"A las 18:15, solo una persona estuvo en la cocina.",
+"Nadie estuvo en el claustro a las 20:45 (Gran Silencio, todas en sus celdas).",
+"Carmen nunca estuvo en la capilla."],
+"sudoku":{"grid":[
+[5,0,4,0,7,0,9,0,2],[0,7,0,1,0,5,0,4,0],[1,0,0,3,0,0,5,0,7],
+[0,5,0,0,6,0,0,2,0],[4,0,6,0,0,3,7,0,0],[0,1,0,9,0,0,0,5,6],
+[9,0,1,0,3,0,2,0,0],[0,8,0,0,1,9,0,3,0],[3,0,5,0,0,6,0,7,9]],
+"marked":[[0,7],[2,2],[4,8],[6,3]]},
+"cruciDefs":[
+"Planta venenosa que crece en el huerto (9)","Oración de la tarde (8)",
+"Comida que Carmen sacaba a escondidas (8)","Última oración del día (9)",
+"Bebida nocturna de Madre Beatriz (6)","Lugar donde se preparaba la tisana (6)",
+"Lugar de los ornamentos sagrados (9)","Objeto devoto con cuentas (7)"],
+"cruciWords":["BELLADONA","VISPERAS","ALIMENTO","COMPLETAS","TISANA","COCINA","SACRISTIA","ROSARIO"],
+"cruciOffsets":[2,3,1,3,2,0,3,2],"cruciCol":4,"cruciKeyword":"LIMOSNAS",
+"cipherEnc":"1-2 9-3-11-1-2-2-3-4 13-10-7-3 2-3-19 2-6-8-10-19-4-3-19",
+"cipherKnown":{"3":"A","1":"E","2":"L","4":"N","10":"O","19":"S"},
+"cipherUnknown":["9","11","6","8","13","7"],
+"planoOptions":["Claustro","Pasillo trasero","Huerto","Capilla"],
+"accWho":["Sor Lucía","Padre Damián","Carmen","Sor Inés"],
+"accMethod":["Belladona en la tisana","Cuchillo","Ahogamiento","Arsénico"],
+"accWhere":["Capilla","Cocina","Claustro","Celda","Sacristía"],
+"accWhen":["18:15","19:30","20:00","20:45"],
+"killer":"Padre Damián",
+"final":["A las 18:15, mientras las vísperas continuaban en la capilla, <b>Padre Damián</b> se excusó diciendo que iba a por los cirios de completas. En lugar de ir a la sacristía, tomó el <b>pasillo trasero</b> que conecta esta con la cocina —un atajo que solo él usaba— y echó <b>belladona</b> del huerto en el tarro de tisana que Carmen dejaba preparado cada tarde.","Regresó a la capilla por el mismo camino en menos de diez minutos. Nadie lo vio: las monjas estaban rezando y el pasillo trasero bordea el convento por fuera del claustro. Sor Lucía llevó la tisana ya envenenada a la celda de Madre Beatriz a las 19:45, sin saber lo que contenía.","El móvil: las <b>limosnas</b>. Madre Beatriz había descubierto que Padre Damián las desviaba desde hacía meses para cubrir una deuda de juego en la taberna del pueblo. La nota cifrada que guardaba entre sus papeles lo demuestra: <i>«El capellán roba las limosnas.»</i>"],
+"nextTxt":"El próximo expediente llegará a tu correo dentro de un mes.",
+"hashes":{
+"logic":"81f482c5545278d88c9bb001350ad685ac9560a739b6972cac2550f929eafecf",
+"sudoku":"8cb189882a21aa400e69083016e7879a3620994be70205e295c1976cd0b9840b",
+"cruci":["e4282f25ae9fc133be4f3dde18c477bbc5395114a7e0dddb43436d879811da17","fb975228b1cbef824bb7740dd232d0b5c39d769a85930fab267a3111dfe619d3","be96d2d1371288f926516a7218edbb82dc5f2b81eb6961f0ea3f26b32d8b6c75","df09e8a670ff27dfd23a344d298b1deab809f3d4d909d53e83a5bee8dc48edbe","7985cce2a5aa7b76cbe407008457dadc9cdb9fd334f02fc545967f16893550c8","ccbdb20fd5d612fd9f06aa1962c43cefb25b24e0865f94a6359f8f0ba9af8917","7435e74d8aaf45ba8f64d861558872daba9f65aa245743ca3f3d33283c2e0587","1f318a486580410a8fa8c8d7aa2238b1d1b2386cc865bd05e44dcf26f7ae23f4"],
+"keyword":"d99c2d56214228ac904f8e7d48a434787f6750dd686d6b4a8cfcef4c3492748a",
+"plano":"9b735280828c8feb9da40389cbbb90460961533f2aa318234526ada43def3757",
+"cipher":"dbd5e7055774a9285896dd7650ef0a80e64173450e9cc45e7d9a287252880275",
+"acc":"d644ec8392d62fb1fe916f26bc66b845189efc98a59cb04a61a2971c8ce12b17"}
+}</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById('data').textContent);
+const ML={account:"2657612",form:"205649546531833033",formDone:"205651587640591540"};
+const AMZ={v1:"https://www.amazon.es/dp/B0HR9P1ZNP",nav:"https://www.amazon.es/dp/B0HSM9RVM4"};
+const KEY="crimiclave_"+D.slug+"_v1";
+const def=()=>({email:"",step:0,logicOk:false,sdkOk:false,cruciFound:[],kwOk:false,planoOk:false,cipherMap:{},cipherOk:false,accOk:false});
+let S=def();try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function h(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(D.salt+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const norm=s=>s.trim().toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/Ñ/g,"Ñ");
+const ph=who=>`img/fotos/${who}.jpg`;
+const IMG=(who,alt)=>`<img src="${ph(who)}" alt="${esc(alt)}" onerror="this.onerror=null;this.src='img/sil.svg'">`;
+if(D.nogate&&!S.email){S.email="lector";save()}
+let view=S.step, msg={};
+
+const STEPS=["Expediente","1 Lógica","2 Sudoku","3 Crucigrama","4 Plano","5 Cifrado","Acusar"];
+function maxStep(){if(!S.email)return 0;if(!S.logicOk)return 1;if(!S.sdkOk)return 2;if(!S.kwOk)return 3;if(!S.planoOk)return 4;if(!S.cipherOk)return 5;return S.accOk?7:6}
+function go(n){view=n;S.step=n;save();render();window.scrollTo(0,0)}
+
+function render(){
+  const mx=maxStep();if(view>mx||(view===7&&!S.accOk))view=mx;
+  let html="";
+  if(S.email){html+=`<div class="bar">${STEPS.map((t,i)=>`<button class="${i===view?"on":""} ${i<mx?"done":""}" ${i>mx?"disabled":""} data-go="${i}">${t}</button>`).join("")}</div>`}
+  html+='<div class="paper">'+[gate,p1,p2,p3,p4,p5,acuse,final][S.email?view:0]()+'</div><p class="foot">Crimiclave · Legado Editorial · contacto@legadoeditorial.es</p>';
+  html='<img class="banner" src="img/banner.webp" alt="Crimiclave: pasatiempos de misterio y lógica para adultos">'+html;
+  $("#app").innerHTML=html;bindAll();
+}
+
+/* ---- 0 portada / acceso ---- */
+function cover(){return `<div class="cover"><div class="k">${esc(D.org)}</div><div class="k" style="margin-top:6px">EXPEDIENTE Nº ${esc(D.exp)}</div>
+<h1>${D.h1}</h1><div class="small">${esc(D.where)}</div><div class="stamp">CONFIDENCIAL</div>
+<p class="type" style="font-size:17px;margin-top:14px">Cinco pruebas encadenadas. Cuatro sospechosos. Un culpable.</p>
+<p class="small">Cada prueba te da lo que necesitas para la siguiente: no se puede saltar ninguna.</p></div>`}
+function gate(){
+  if(S.email)return intro();
+  return cover()+`<h2 style="margin-top:22px">Abre el expediente</h2>
+<p>Un caso completo de <b>Crimiclave</b> para jugar en el móvil, gratis. Escribe tu email y empieza ahora: tardarás unos 20–30 minutos.</p>
+<form id="f" novalidate>
+<input type="email" id="em" placeholder="tu@email.com" autocomplete="email" inputmode="email" required>
+<label class="chk"><input type="checkbox" id="ck"><span>Quiero recibir por email nuevos casos y novedades de Crimiclave (Legado Editorial). Puedo darme de baja cuando quiera desde cualquier correo. Más información en la <a href="privacidad.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">política de privacidad</a>.</span></label>
+<div class="msg bad hide" id="fe"></div>
+<button class="btn full" id="fb">Abrir el expediente</button>
+</form>
+<p class="small">Recibirás un correo para confirmar tu suscripción. Tu progreso se guarda en este dispositivo. Responsable: Legado Editorial. Solo usaremos tu email para enviarte estos contenidos.</p>`}
+function intro(){
+  const v=`<div class="victim">${IMG("victima",D.victim.split(",")[0])}<div><b>La víctima</b><br>${esc(D.victim)}</div></div>`;
+  return cover()+`<h2 style="margin-top:22px">Informe del ${esc(D.inspName)}</h2><p>${esc(D.rep)}</p><p>${esc(D.story)}</p>
+<p>Tu trabajo: descubrir quién tuvo acceso a la cocina, resolver las pistas que dejó la madre superiora y seguir el rastro de la belladona hasta el culpable. Al final, firmar tu acusación.</p>${v}
+<h3>Los cuatro sospechosos</h3><div class="sus">${D.suspects.map(s=>`<div class="c">${IMG(s.img,s.full)}<span class="i">${s.init}</span><div class="t"><b>${esc(s.full)}</b>${esc(s.role)}<br><i>${esc(s.motive)}.</i></div></div>`).join("")}</div>
+<p style="margin-top:18px"><button class="btn full" data-go="1">Empezar la investigación</button></p>`}
+
+/* ---- 1 lógica ---- */
+function p1(){
+  return `<h2>Prueba 1 · Tabla de lógica</h2>
+<p>Cuatro personas, cuatro lugares, cuatro momentos de la noche. Usa las pistas para deducir dónde estaba cada uno en cada franja horaria.</p>
+<p class="small"><b>Lugares:</b> Capilla · Cocina · Claustro · Celda<br><b>Horas:</b> 18:15 (vísperas) · 19:30 · 20:00 (completas) · 20:45 (Gran Silencio)</p>
+<h3>Pistas</h3><ol class="cl">${D.logicClues.map(c=>`<li>${esc(c)}</li>`).join("")}</ol>
+<h3>¿Quién estuvo en la cocina a las 18:15?</h3>
+<p class="small">Esa persona tuvo acceso a la tisana antes de que nadie más pasara por allí.</p>
+<div class="chips">${D.suspects.map(s=>`<button data-logic="${esc(s.name)}" class="${S.logicOk&&s.name===D.killer?"sel":""}">${esc(s.name)}</button>`).join("")}</div>
+${msg.logic?`<div class="msg bad">${msg.logic}</div>`:""}
+${S.logicOk?`<div class="msg ok">Correcto. <b>${esc(D.killer)}</b> fue la única persona en la cocina a las 18:15.</div><button class="btn full" data-go="2">Siguiente prueba: el sudoku</button>`:""}`}
+function bind1(){document.querySelectorAll("[data-logic]").forEach(b=>b.onclick=async()=>{if(await h(norm(b.dataset.logic))===D.hashes.logic){S.logicOk=true;msg.logic="";save();render()}else{msg.logic="No. Revisa las pistas: solo una persona pudo estar en la cocina a esa hora.";render()}})}
+
+/* ---- 2 sudoku ---- */
+function sudokuHTML(){
+  let html='';const mk=D.sudoku.marked;
+  for(let r=0;r<9;r++)for(let c=0;c<9;c++){
+    const v=D.sudoku.grid[r][c];
+    const isMk=mk.some(m=>m[0]===r&&m[1]===c);
+    let cls=isMk?'mk':'';
+    if(c===2||c===5)cls+=' bR';if(r===2||r===5)cls+=' bB';
+    html+=`<div class="${cls}">${v||(isMk?'○':'')}</div>`}
+  return html}
+function p2(){
+  return `<h2>Prueba 2 · Sudoku</h2>
+<p>Resuelve el sudoku. Las cuatro casillas marcadas con <b style="color:var(--gold)">○</b> contienen los dígitos de una hora clave. Léelos de izquierda a derecha, de arriba abajo.</p>
+<div class="sdk">${sudokuHTML()}</div>
+<h3>Los cuatro dígitos marcados forman una hora</h3>
+<p class="small">Escribe los cuatro dígitos seguidos (ejemplo: 2130).</p>
+<div class="row"><input type="text" id="sdkv" placeholder="4 dígitos" maxlength="4" inputmode="numeric" style="flex:1"><button class="btn" id="sdkb">Comprobar</button></div>
+${msg.sdk?`<div class="msg bad">${msg.sdk}</div>`:""}
+${S.sdkOk?`<div class="msg ok">Correcto: <b>18:15</b>. La hora coincide con la de la prueba anterior.</div><button class="btn full" data-go="3">Siguiente prueba: el crucigrama</button>`:""}`}
+function bind2(){const b=$("#sdkb");if(b)b.onclick=async()=>{const v=$("#sdkv").value.trim();if(await h(v)===D.hashes.sudoku){S.sdkOk=true;msg.sdk="";save();render()}else{msg.sdk="Esa no es la hora. Resuelve el sudoku completo y lee los dígitos de las casillas marcadas.";render()}}}
+
+/* ---- 3 crucigrama ---- */
+function cruciGrid(){
+  let html='';
+  for(let r=0;r<8;r++){const w=D.cruciWords[r],off=D.cruciOffsets[r],found=S.cruciFound.includes(r);
+    for(let c=0;c<12;c++){const inW=c>=off&&c<off+w.length,isHi=c===D.cruciCol;
+      if(!inW){html+=`<div class="e"></div>`}
+      else{const ch=found?w[c-off]:'';html+=`<div class="${isHi?'hi':(found?'c':'bl')}">${ch}</div>`}}}
+  return html}
+function p3(){
+  const allFound=S.cruciFound.length===8;
+  const kwLetters=D.cruciWords.map((w,i)=>{const idx=D.cruciCol-D.cruciOffsets[i];return S.cruciFound.includes(i)?w[idx]:'_'}).join('');
+  return `<h2>Prueba 3 · Crucigrama</h2>
+<p>Resuelve las ocho definiciones. La columna marcada en <b style="color:var(--gold)">dorado</b> revela una palabra clave.</p>
+<div class="cw">${cruciGrid()}</div>
+<h3>Definiciones</h3>
+${D.cruciDefs.map((d,i)=>`<div class="cwdef"><i>${i+1}</i>${S.cruciFound.includes(i)?`<span class="done">✓ ${D.cruciWords[i]}</span>`:`<span style="flex:1;font-size:14px">${esc(d)}</span>`}</div>${!S.cruciFound.includes(i)?`<div class="row" style="margin:0 0 6px 28px"><input type="text" class="cwi" data-idx="${i}" placeholder="Respuesta" autocapitalize="characters" style="flex:1;padding:8px;font-size:14px"><button class="btn cwbtn" data-idx="${i}" style="padding:8px 12px;font-size:13px">OK</button></div>`:""}`).join("")}
+<p class="small">Columna clave: <b style="font-size:18px;letter-spacing:3px">${kwLetters}</b></p>
+${allFound?`<h3>Palabra clave</h3>${S.kwOk?`<div class="msg ok">Palabra clave: <b>${esc(D.cruciKeyword)}</b>. ¡Correcto!</div><button class="btn full" data-go="4">Siguiente prueba: el plano del convento</button>`:`<div class="row"><input type="text" id="kwv" placeholder="Escribe la palabra clave" autocapitalize="characters" style="flex:1"><button class="btn" id="kwb">Comprobar</button></div>${msg.kw?`<div class="msg bad">${msg.kw}</div>`:""}`}`:""}`}
+function bind3(){
+  document.querySelectorAll(".cwbtn").forEach(b=>b.onclick=async()=>{const i=+b.dataset.idx;const inp=$(`.cwi[data-idx="${i}"]`);if(!inp)return;
+    const v=norm(inp.value);if(!v){return}if(await h(v)===D.hashes.cruci[i]){if(!S.cruciFound.includes(i))S.cruciFound.push(i);save();render()}else{inp.style.borderColor='var(--bad)';setTimeout(()=>inp.style.borderColor='',800)}});
+  document.querySelectorAll(".cwi").forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const btn=$(`.cwbtn[data-idx="${inp.dataset.idx}"]`);if(btn)btn.click()}}));
+  const kb=$("#kwb");if(kb)kb.onclick=async()=>{const v=norm($("#kwv").value);if(await h(v)===D.hashes.keyword){S.kwOk=true;msg.kw="";save();render()}else{msg.kw="No es esa. Lee la columna dorada de arriba abajo.";render()}}}
+
+/* ---- 4 plano del convento ---- */
+function planoSVG(){
+  const W=380,H=290,M=10,cw=120,rh=[50,70,70,70];
+  let s=`<svg class="plano" viewBox="0 0 ${W} ${H}">`;
+  const rooms=[
+    {x:M,y:M,w:cw*3,h:rh[0],label:"HUERTO",fill:"#c5e0b4"},
+    {x:M,y:M+rh[0],w:cw,h:rh[1],label:"CELDAS",fill:"#f0e6d0"},
+    {x:M+cw,y:M+rh[0],w:cw,h:rh[1]+rh[2],label:"CLAUSTRO",fill:"#e8dcc0"},
+    {x:M+cw*2,y:M+rh[0],w:cw,h:rh[1],label:"SACRISTÍA",fill:"#ffe0b2",hi:true,tag:"INICIO"},
+    {x:M,y:M+rh[0]+rh[1],w:cw,h:rh[2],label:"CELDA\nBEATRIZ",fill:"#f0e6d0"},
+    {x:M+cw*2,y:M+rh[0]+rh[1],w:cw,h:rh[2],label:"CAPILLA",fill:"#f0e6d0"},
+    {x:M,y:M+rh[0]+rh[1]+rh[2],w:cw,h:rh[3],label:"COCINA",fill:"#ffe0b2",hi:true,tag:"DESTINO"},
+    {x:M+cw,y:M+rh[0]+rh[1]+rh[2],w:cw,h:rh[3],label:"PASILLO\nTRASERO",fill:"#d7ccc8"},
+    {x:M+cw*2,y:M+rh[0]+rh[1]+rh[2],w:cw,h:rh[3],label:"REFECTORIO",fill:"#f0e6d0"}];
+  rooms.forEach(r=>{
+    s+=`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${r.fill}" stroke="#333" stroke-width="${r.hi?3:1.5}"/>`;
+    const lines=r.label.split('\n'),fs=r.w>200?13:11,cy=r.y+r.h/2-(lines.length-1)*7;
+    lines.forEach((l,i)=>s+=`<text x="${r.x+r.w/2}" y="${cy+i*15}" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="${fs}" fill="#333" dominant-baseline="central">${l}</text>`);
+    if(r.tag)s+=`<text x="${r.x+r.w/2}" y="${r.y+r.h-8}" text-anchor="middle" font-family="Courier Prime" font-size="9" fill="#8f0f08" font-weight="700">[${r.tag}]</text>`});
+  /* dashed path: sacristía → pasillo trasero → cocina */
+  s+=`<line x1="${M+cw*2}" y1="${M+rh[0]+rh[1]+rh[2]-2}" x2="${M+cw*2}" y2="${M+rh[0]+rh[1]+rh[2]+2}" stroke="#8f0f08" stroke-width="3" stroke-dasharray="4 3"/>`;
+  s+=`<path d="M${M+cw*2+60} ${M+rh[0]+rh[1]+rh[2]+rh[3]/2} L${M+cw+60} ${M+rh[0]+rh[1]+rh[2]+rh[3]/2} L${M+cw-2} ${M+rh[0]+rh[1]+rh[2]+rh[3]/2}" fill="none" stroke="#8f0f08" stroke-width="2" stroke-dasharray="6 4" opacity=".5"/>`;
+  return s+'</svg>'}
+function p4(){
+  return `<h2>Prueba 4 · Plano del convento</h2>
+<p>Padre Damián salió de la <b>sacristía</b> a las 18:15 y nadie lo vio llegar a la <b>cocina</b>. Mira el plano: ¿por dónde pudo llegar sin pasar por el claustro ni la capilla, donde rezaban las monjas?</p>
+${planoSVG()}
+<h3>¿Qué camino tomó?</h3>
+<div class="chips">${D.planoOptions.map(o=>`<button data-plano="${esc(o)}" class="${S.planoOk&&o==="Pasillo trasero"?"sel":""}">${esc(o)}</button>`).join("")}</div>
+${msg.plano?`<div class="msg bad">${msg.plano}</div>`:""}
+${S.planoOk?`<div class="msg ok">Correcto: el <b>pasillo trasero</b> conecta la sacristía con la cocina por fuera del claustro. Nadie pudo verlo.</div><button class="btn full" data-go="5">Última prueba: la nota cifrada</button>`:""}`}
+function bind4(){document.querySelectorAll("[data-plano]").forEach(b=>b.onclick=async()=>{const v=norm(b.dataset.plano);if(await h(v)===D.hashes.plano){S.planoOk=true;msg.plano="";save();render()}else{msg.plano="No. Busca un camino que no pase por donde estaban rezando las monjas.";render()}})}
+
+/* ---- 5 cifrado por sustitución ---- */
+function cipherDecode(){
+  const all=Object.assign({},D.cipherKnown);
+  D.cipherUnknown.forEach(n=>{if(S.cipherMap[n])all[n]=S.cipherMap[n].toUpperCase()});
+  return D.cipherEnc.split(' ').map(w=>w.split('-').map(n=>all[n]||'·').join('')).join(' ')}
+function cipherMsgHTML(){
+  const all=Object.assign({},D.cipherKnown);
+  D.cipherUnknown.forEach(n=>{if(S.cipherMap[n])all[n]=S.cipherMap[n].toUpperCase()});
+  const words=D.cipherEnc.split(' ');
+  return words.map(w=>{const nums=w.split('-');
+    return `<div class="cword">${nums.map(n=>{const letter=all[n]||'';const known=!!D.cipherKnown[n];
+      return `<div class="clet"><div class="cn">${n}</div><div class="cv ${known?'kn':'uk'}">${letter}</div></div>`}).join('')}</div>`}).join('')}
+function p5(){
+  return `<h2>Prueba 5 · Nota cifrada</h2>
+<p>Entre los papeles de Madre Beatriz apareció una nota con números. Cada número representa una letra. Algunas asignaciones ya se conocen; deduce las que faltan a partir del contexto de las palabras.</p>
+<h3>Tabla de cifrado (conocida)</h3>
+<div class="ktab">${Object.entries(D.cipherKnown).map(([n,l])=>`<div><b>${n}</b>= ${l}</div>`).join("")}</div>
+<h3>Asignaciones desconocidas</h3>
+<div class="ktab">${D.cipherUnknown.map(n=>`<div><b>${n}</b>= <input class="ci" type="text" maxlength="1" data-cn="${n}" value="${S.cipherMap[n]||""}" autocapitalize="characters"></div>`).join("")}</div>
+<h3>Mensaje codificado</h3>
+<div class="cmsg">${cipherMsgHTML()}</div>
+<p class="small">Texto descifrado: <b>${esc(cipherDecode())}</b></p>
+<button class="btn full" id="cib">Comprobar descifrado</button>
+${msg.cipher?`<div class="msg bad">${msg.cipher}</div>`:""}
+${S.cipherOk?`<div class="msg ok">¡Descifrado! <b>«${esc(cipherDecode())}»</b>. La nota de Madre Beatriz lo dice todo.</div><button class="btn full" data-go="6">Firmar la acusación</button>`:""}`}
+function bind5(){
+  document.querySelectorAll(".ci").forEach(inp=>{inp.addEventListener("input",()=>{S.cipherMap[inp.dataset.cn]=inp.value.trim();save();render()});
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const cb=$("#cib");if(cb)cb.click()}})});
+  const cb=$("#cib");if(cb)cb.onclick=async()=>{const dec=norm(cipherDecode());if(await h(dec)===D.hashes.cipher){S.cipherOk=true;msg.cipher="";save();render()}else{msg.cipher="El mensaje no es correcto. Revisa cada número: las palabras deben tener sentido en español.";render()}}}
+
+/* ---- 6 acusación ---- */
+function acuse(){
+  const sel1=(id,opts)=>`<select id="${id}"><option value="">— elige —</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`;
+  return `<h2>Acusación formal</h2><p>Firma tu acusación con todo lo que has descubierto. Solo hay una combinación correcta.</p>
+<div class="acc"><label>EL CULPABLE ES</label>${sel1("a1",D.accWho)}<label>EL MÉTODO FUE</label>${sel1("a2",D.accMethod)}
+<label>EL LUGAR DEL ENVENENAMIENTO</label>${sel1("a3",D.accWhere)}<label>HORA DEL ENVENENAMIENTO</label>${sel1("a4",D.accWhen)}
+<p style="margin-top:14px"><button class="btn full" id="ab">Firmar y entregar</button></p>${msg.ac?`<div class="msg bad">${msg.ac}</div>`:""}</div>`}
+function bind6(){const b=$("#ab");if(b)b.onclick=async()=>{const v=["a1","a2","a3","a4"].map(i=>norm($("#"+i).value));if(v.some(x=>!x)){msg.ac="Rellena los cuatro campos.";render();return}
+  if(await h(v.join("|"))===D.hashes.acc){S.accOk=true;save();if(!D.nogate&&!S.doneSent&&S.email){S.doneSent=true;save();try{await subscribe(S.email,ML.formDone)}catch(e){S.doneSent=false;save()}}go(7)}else{msg.ac="El padre visitador no la acepta: algún dato no cuadra. Revisa lo que has ido descubriendo.";render()}}}
+
+/* ---- 7 final ---- */
+function final(){return `<div class="final"><img class="em" src="img/emblema.png" alt=""><br><div class="big">CASO CERRADO</div></div>
+<h2>Así ocurrió</h2>
+${D.final.map(p=>`<p>${p}</p>`).join("")}
+<p class="small">Obra de ficción: personajes, lugares y hechos imaginarios.</p>
+<h2 style="margin-top:26px">¿Quieres más casos?</h2>
+<p>Esto es una muestra de <b>Crimiclave</b>: mismas pruebas, más expedientes y más planos de lógica para resolver sobre papel.</p>
+<a class="book" href="${AMZ.v1}" target="_blank" rel="noopener"><b>Crimiclave · Vol. 1</b><br>10 expedientes encadenados y 50 planos de lógica, con las soluciones dentro del libro. <u>Ver en Amazon →</u></a>
+<a class="book" href="${AMZ.nav}" target="_blank" rel="noopener"><b>Crimiclave Navidad</b><br>La misma mecánica, con casos ambientados en Navidad. <u>Ver en Amazon →</u></a>
+<p>${esc(D.nextTxt)}</p>
+<div class="row"><button class="btn" id="sh">Compartir el caso</button><button class="btn ghost" id="rs">Volver a jugar</button></div>`}
+function bind7(){const sh=$("#sh");if(sh)sh.onclick=async()=>{const u=location.href.split("?")[0],t="He resuelto "+D.title+" (Crimiclave). ¿Y tú?";
+  try{if(navigator.share)await navigator.share({title:D.title,text:t,url:u});else{await navigator.clipboard.writeText(t+" "+u);sh.textContent="Enlace copiado"}}catch(e){}};
+  const rs=$("#rs");if(rs)rs.onclick=()=>{if(confirm("¿Borrar tu progreso y empezar de nuevo?")){const em=S.email;S=def();S.email=em;msg={};save();go(1)}}}
+
+/* ---- gate ---- */
+async function subscribe(email,formId){formId=formId||ML.form;
+  const p=new URLSearchParams(location.search);
+  const src=(p.get("utm_source")||p.get("src")||(document.referrer?new URL(document.referrer).hostname:"directo")).slice(0,40);
+  const fd=new FormData();fd.append("fields[email]",email);fd.append("fields[origen]",D.slug+"-"+src);fd.append("ml-submit","1");fd.append("anticsrf","true");
+  await fetch(`https://assets.mailerlite.com/jsonp/${ML.account}/forms/${formId}/subscribe`,{method:"POST",body:fd,mode:"no-cors"})}
+function bindGate(){const f=$("#f");if(!f)return;
+  f.addEventListener("submit",async e=>{e.preventDefault();const em=$("#em").value.trim(),fe=$("#fe");fe.classList.add("hide");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){fe.textContent="Escribe un email válido.";fe.classList.remove("hide");return}
+    if(!$("#ck").checked){fe.textContent="Marca la casilla para poder enviarte los casos por email.";fe.classList.remove("hide");return}
+    $("#fb").disabled=true;$("#fb").textContent="Abriendo…";
+    try{await subscribe(em)}catch(err){fe.textContent="No hemos podido registrar tu email. Revisa tu conexión e inténtalo de nuevo.";fe.classList.remove("hide");$("#fb").disabled=false;$("#fb").textContent="Abrir el expediente";return}
+    S.email=em;S.step=0;save();view=0;render()})}
+
+function bindAll(){
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go));
+  bindGate();bind1();bind2();bind3();bind4();bind5();bind6();bind7()}
+render();
+</script>
+</body>
+</html>
